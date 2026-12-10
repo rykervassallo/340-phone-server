@@ -1,0 +1,18 @@
+[project]
+name = "screenless-phone-server"
+version = "0.1.0"
+description = "Server side of the screenless voice phone (Pi side: cs140e/rusty/src/phone)"
+requires-python = ">=3.11"
+dependencies = [
+    "pyserial>=3.5",        # only needed for --serial (DebugUart cable)
+    "faster-whisper>=1.0",  # speech to text, on this machine
+    "anthropic>=1.1",       # the agent (Claude with tools)
+    "sounddevice>=0.4",     # only needed by mac_client (microphone and speakers)
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
